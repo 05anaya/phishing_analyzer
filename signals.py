@@ -1,4 +1,5 @@
 from email.utils import parseaddr
+from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 
 def get_domain(address):
@@ -17,8 +18,21 @@ def find_links(html):
         links.append((tag.get_text(strip=True), tag["href"]))
     return links
 
+def get_link_domain(url):
+    if "://" not in url:
+        url = "http://" + url
+    domain = urlparse(url).hostname or ""
+    return domain.removeprefix("www.")
+
+def find_mismatched_links(html):
+    mismatched = []
+    for text, url in find_links(html):
+        if text.lower().startswith(("http://", "https://", "www.")):
+            if get_link_domain(text) != get_link_domain(url):
+                mismatched.append((text, url))
+    return mismatched
+
 if __name__ == "__main__":
-    print(check_reply_to("IT <support@example.com>", "help@example.net"))
-    print(check_reply_to("IT <support@example.com>", "help@example.com"))
-    print(check_reply_to("IT <support@example.com>", ""))
-    print(find_links('<a href="http://example.net/login">www.example.com</a>'))
+    print(find_mismatched_links('<a href="http://example.net/login">www.example.com</a>'))
+    print(find_mismatched_links('<a href="https://example.com/login">www.example.com</a>'))
+    print(find_mismatched_links('<a href="http://example.net">Click here</a>'))

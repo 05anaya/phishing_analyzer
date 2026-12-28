@@ -1,0 +1,7 @@
+From: IT Support <support@example.com>
+To: student@example.com
+Subject: Your account will be locked
+Content-Type: text/html
+
+<p>Log in to keep access:</p>
+<a href="http://example.net/login">www.example.com</a>
