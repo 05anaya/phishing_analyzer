@@ -56,3 +56,20 @@ def find_triggers(text):
             if phrase in lower_text:
                 matches[category].append(phrase)
     return matches
+
+def determine_score(matches):
+    score = 0
+    for category, phrases in matches.items():
+        if phrases:
+            score += 1
+
+    if score == 0:
+        verdict = "No manipulation tricks found"
+    elif score == 1:
+        verdict = "Low risk"
+    elif score == 2:
+        verdict = "Medium risk"
+    else:
+        verdict = "High risk"
+
+    return score, verdict
