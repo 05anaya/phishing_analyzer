@@ -1,7 +1,7 @@
 import sys
 from parser import parse_email
 from detector import find_triggers, determine_score, EXPLANATIONS
-from signals import check_reply_to, find_mismatched_links
+from signals import check_reply_to, find_mismatched_links, find_outside_domains
 
 
 if __name__ == "__main__":
@@ -22,5 +22,8 @@ if __name__ == "__main__":
         print("Warning: replies go to a different domain than the sender")
     for text_shown, url in find_mismatched_links(email_parts["html"]):
         print(f"Warning: link shows {text_shown} but goes to {url}")
+    outside_domains = find_outside_domains(email_parts["html"], email_parts["sender"])
+    if outside_domains:
+        print(f"Note: links go to other sites: {', '.join(outside_domains)}")
     score, verdict = determine_score(trigger_matches)
     print(f"Result: {verdict} ({score} tricks found)")
