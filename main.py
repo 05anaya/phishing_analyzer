@@ -1,8 +1,15 @@
+import sys
 from parser import parse_email
 from detector import find_triggers, determine_score, EXPLANATIONS
 
+
 if __name__ == "__main__":
-    email_parts = parse_email("samples/test2.eml")
+    if len(sys.argv) != 2:
+        print("Usage: python main.py <email.eml>")
+        sys.exit(1)
+    email_file = sys.argv[1]
+
+    email_parts = parse_email(email_file)
     text = email_parts["sender"] + " " + email_parts["subject"] + " " + email_parts["body"]
     trigger_matches = find_triggers(text)
 
