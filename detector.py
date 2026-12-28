@@ -35,20 +35,31 @@ AUTHORITY_PHRASES = [
     "billing department",
 ]
 
+REWARD_PHRASES = [
+    "free gift",
+    "exclusive offer",
+    "claim your",
+    "unclaimed funds",
+    "free iphone",
+    "cash prize",
+]
+
 TRIGGERS = {
     "urgency": URGENCY_PHRASES,
     "fear": FEAR_PHRASES,
     "authority": AUTHORITY_PHRASES,
+    "reward": REWARD_PHRASES,
 }
 
 EXPLANATIONS = {
     "urgency": "Creates panic with a short deadline, so people react before they stop to check whether the email is real.",
     "fear": "Makes people think they're about to lose something, like their account or money, so they do whatever the email says to protect it.",
     "authority": "Pretends to be someone people trust or obey, like IT or a bank, so people do what it asks without giving it a second thought.",
+    "reward": "Offers something of value to entice people to take action, often with a sense of exclusivity.",
 }
 
 def find_triggers(text):
-    lower_text = text.lower()
+    lower_text = text.lower().replace("’", "'")
     matches = {}
     for category, phrases in TRIGGERS.items():
         matches[category] = []
