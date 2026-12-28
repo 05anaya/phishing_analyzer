@@ -12,10 +12,29 @@ URGENCY_PHRASES = [
     "don't delay",
 ]
 
+FEAR_PHRASES = [
+    "will be suspended",
+    "will be locked",
+    "will be terminated",
+    "unauthorized access",
+    "unusual activity",
+    "legal action",
+    "lose access",
+    "has been compromised",
+]
+
 def find_urgency(text):
     lower_text = text.lower()
     matches = []
     for phrase in URGENCY_PHRASES:
+        if phrase in lower_text:
+            matches.append(phrase)
+    return matches
+
+def find_fear(text):
+    lower_text = text.lower()
+    matches = []
+    for phrase in FEAR_PHRASES:
         if phrase in lower_text:
             matches.append(phrase)
     return matches
