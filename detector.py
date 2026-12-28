@@ -41,6 +41,12 @@ TRIGGERS = {
     "authority": AUTHORITY_PHRASES,
 }
 
+EXPLANATIONS = {
+    "urgency": "Creates panic with a short deadline, so people react before they stop to check whether the email is real.",
+    "fear": "Makes people think they're about to lose something, like their account or money, so they do whatever the email says to protect it.",
+    "authority": "Pretends to be someone people trust or obey, like IT or a bank, so people do what it asks without giving it a second thought.",
+}
+
 def find_triggers(text):
     lower_text = text.lower()
     matches = {}

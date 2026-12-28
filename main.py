@@ -1,5 +1,5 @@
 from parser import parse_email
-from detector import find_triggers
+from detector import find_triggers, EXPLANATIONS
 
 if __name__ == "__main__":
     email_parts = parse_email("samples/test1.eml")
@@ -7,4 +7,6 @@ if __name__ == "__main__":
     trigger_matches = find_triggers(text)
 
     for category, phrases in trigger_matches.items():
-        print(f"{category}: {phrases}")
+        if phrases:
+            print(f"{category}: {phrases}")
+            print(f"Explanation: {EXPLANATIONS[category]}")
