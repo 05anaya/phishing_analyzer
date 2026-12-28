@@ -23,9 +23,22 @@ FEAR_PHRASES = [
     "has been compromised",
 ]
 
+AUTHORITY_PHRASES = [
+    "it support",
+    "security team",
+    "human resources",
+    "compliance department",
+    "legal department",
+    "executive office",
+    "bank manager",
+    "help desk",
+    "billing department",
+]
+
 TRIGGERS = {
     "urgency": URGENCY_PHRASES,
     "fear": FEAR_PHRASES,
+    "authority": AUTHORITY_PHRASES,
 }
 
 def find_triggers(text):
