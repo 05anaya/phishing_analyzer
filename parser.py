@@ -9,7 +9,9 @@ def parse_email(path):
     reply_to = msg["Reply-To"] or ""
     body_part = msg.get_body(preferencelist=("plain", "html"))
     body = body_part.get_content() if body_part else ""
-    dict_of_email_parts = {"sender": sender, "subject": subject, "reply_to": reply_to, "body": body}
+    html_part = msg.get_body(preferencelist=("html",))
+    html = html_part.get_content() if html_part else ""
+    dict_of_email_parts = {"sender": sender, "subject": subject, "reply_to": reply_to, "body": body, "html": html}
     return dict_of_email_parts
 
 if __name__ == "__main__":
