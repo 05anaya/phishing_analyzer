@@ -2,8 +2,8 @@ import email
 from email import policy
 
 def parse_email(path):
-    with open(path) as f:
-        msg = email.message_from_file(f, policy=policy.default)
+    with open(path, "rb") as f:
+        msg = email.message_from_binary_file(f, policy=policy.default)
     sender = msg['From']
     subject = msg['Subject']
     reply_to = msg["Reply-To"] or ""
