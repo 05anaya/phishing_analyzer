@@ -1,6 +1,7 @@
 import sys
 from parser import parse_email
 from detector import find_triggers, determine_score, EXPLANATIONS
+from signals import check_reply_to
 
 
 if __name__ == "__main__":
@@ -17,5 +18,7 @@ if __name__ == "__main__":
         if phrases:
             print(f"{category}: {phrases}")
             print(f"Explanation: {EXPLANATIONS[category]}")
+    if check_reply_to(email_parts["sender"], email_parts["reply_to"]):
+        print("Warning: replies go to a different domain than the sender")
     score, verdict = determine_score(trigger_matches)
     print(f"Result: {verdict} ({score} tricks found)")

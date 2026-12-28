@@ -6,9 +6,10 @@ def parse_email(path):
         msg = email.message_from_file(f, policy=policy.default)
     sender = msg['From']
     subject = msg['Subject']
+    reply_to = msg["Reply-To"] or ""
     body_part = msg.get_body(preferencelist=("plain", "html"))
     body = body_part.get_content() if body_part else ""
-    dict_of_email_parts = {"sender": sender, "subject": subject, "body": body}
+    dict_of_email_parts = {"sender": sender, "subject": subject, "reply_to": reply_to, "body": body}
     return dict_of_email_parts
 
 if __name__ == "__main__":
