@@ -10,6 +10,8 @@ URGENCY_PHRASES = [
     "final notice",
     "right away",
     "don't delay",
+    "will expire",
+    "expire within:",
 ]
 
 FEAR_PHRASES = [
@@ -21,6 +23,8 @@ FEAR_PHRASES = [
     "legal action",
     "lose access",
     "has been compromised",
+    "unusual sign",
+    "has expired",
 ]
 
 AUTHORITY_PHRASES = [
@@ -33,6 +37,7 @@ AUTHORITY_PHRASES = [
     "bank manager",
     "help desk",
     "billing department",
+    "account team",
 ]
 
 REWARD_PHRASES = [
